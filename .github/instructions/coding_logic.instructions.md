@@ -533,16 +533,6 @@ private:
 };
 ```
 
-## 3. Performance principles
-
-Try as much as possible to follow these principles to write efficient code:
-
-- **Think before coding**: Plan integration and modularity
-- **Reduce complexity**: Small, focused functions
-- **Reduce branching**: Straightforward algorithms for optimization
-- **Cache-friendly code**: Sequential memory access patterns
-- **Know the standard libraries**: Don't reinvent algorithms (📚 **Reference**: [C++ Algorithm Library](https://en.cppreference.com/w/cpp/algorithm))
-
 ---
 
 *These principles apply across all programming languages and paradigms.*

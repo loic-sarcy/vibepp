@@ -52,7 +52,8 @@ English is the only allowed language for code, comments, commit messages, and do
 
 ### 2. Documentation
 
-All new code must be documented with Doxygen-style comments (📚 **Reference**: [Doxygen manual](https://www.doxygen.nl/manual/docblocks.html)). Comments must be meaningful. Obvious comments must be avoided: Use them only for explaining "why" or an unusual behavior. 
+All new code must be documented with Doxygen-style comments (📚 **Reference**: [Doxygen manual](https://www.doxygen.nl/manual/docblocks.html)). 
+Comments must be meaningful. Obvious comments must be avoided: Use them only for explaining "why" or an unusual behavior. 
 
 ```cpp
 // @brief Brief description of the function.
@@ -581,6 +582,94 @@ public:
     ~Base() = default; // Non-virtual destructor
     virtual void doSomething() = 0;
 };
+```
+
+### 32. Temporary items in range-based for loops
+
+Avoid creating temporary items in range-based for loops when iterating over Qt containers. Use references to avoid unnecessary copies.
+
+```cpp
+std::vector<std::string> stringList {"one", "two", "three"};
+// ✅ Correct
+for (const std::string& str : stringList) // Use reference to avoid copy
+{
+    // Do something with str
+}
+   
+// ❌ Wrong
+for (std::string str : stringList) // Creates a copy of each item
+{
+    // Do something with str
+}
+```
+
+### 33. Temporary iterators in for loops
+
+When iterating over containers, avoid creating temporary iterators in for loops.
+
+```cpp
+// ✅ Correct
+std::vector<Item> itemList = getItemList();
+for (auto it = itemList.begin(); it != itemList.end(); ++it) // Use iterator
+{
+    processItem(*it);
+}
+
+// ❌ Wrong
+for (auto it = getItemList().begin(); it != getItemList().end(); ++it) // Creates temporary container
+{
+    processItem(*it);
+}
+```
+
+### 34. Explicit constructors
+
+Mark single-argument constructors as `explicit` to prevent unintended implicit conversions.
+
+```cpp
+// ✅ Correct
+class MyClass
+{
+public:
+    explicit MyClass(int _value) : m_value(_value) 
+    {
+    }
+private:
+    int m_value;
+};
+
+// ❌ Wrong
+class MyClass
+{
+public:
+    MyClass(int value) : m_value(value) 
+    {
+    }
+private:
+    int m_value;
+};
+```
+
+### 35. Reserve capacity for containers
+
+When the size of a container is known in advance, use `reserve()` to allocate memory upfront and avoid multiple reallocations.
+
+```cpp
+constexpr int NUM_ELEMENTS = 100;
+// ✅ Correct
+std::vector<int> numbers;
+numbers.reserve(NUM_ELEMENTS); // Reserve space for 100 elements
+for (int i = 0; i < NUM_ELEMENTS; ++i)
+{
+    numbers.push_back(i);
+}
+
+// ❌ Wrong
+std::vector<int> numbers;
+for (int i = 0; i < NUM_ELEMENTS; ++i)
+{
+    numbers.push_back(i); // May cause multiple reallocations
+}
 ```
 
 ---

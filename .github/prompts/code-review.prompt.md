@@ -76,7 +76,7 @@ Report each issue as:
 
 ## Summary Template
 
-After review, provide inside ./github/outputs/code_reviews/ the result into one new created markdown file named cr_<index>_<timestamp>.md that will follow this template:
+After review, provide inside ./github/outputs/code_reviews/ the result into one new created HTML file named cr_<index>_<timestamp>.html that will follow this template:
 
 ```
 ## Review Summary: {{files}}
@@ -100,3 +100,7 @@ After review, provide inside ./github/outputs/code_reviews/ the result into one 
 
 **Verdict**: ✅ Ready / 🟡 Needs changes / 🔴 Blocked
 ```
+
+This template must implement proper HTML structure with headings, lists, and formatting for clarity.
+Dynamic content such as issue counts and lists should be populated based on the actual review findings.
+Javascript or CSS enhancements for better readability are encouraged.

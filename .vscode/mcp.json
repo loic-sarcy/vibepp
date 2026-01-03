@@ -1,0 +1,9 @@
+{
+	"servers": {
+		"gitlab-mcp-server": {
+			"type": "sse",
+            "url": "http://localhost:8080/sse"
+		}
+	},
+	"inputs": []
+}

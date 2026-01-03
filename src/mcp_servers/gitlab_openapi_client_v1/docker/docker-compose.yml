@@ -1,0 +1,52 @@
+services:
+  gitlab-mcp-server:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: gitlab-mcp-server
+    restart: unless-stopped
+    
+    # Mount environment file
+    env_file:
+      - .env
+
+    # Port mapping
+    ports:
+      - "8080:8080"
+    
+    # Environment variables
+    environment:
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 128M
+    
+    # Health check
+    healthcheck:
+      test: ["CMD", "python", "-c", "import http.client; conn = http.client.HTTPConnection('localhost', 8080); conn.request('GET', '/health'); r = conn.getresponse(); exit(0 if r.status == 200 else 1)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    
+    # Logging
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    
+    # Network
+    networks:
+      - gitlab-mcp-network
+
+networks:
+  gitlab-mcp-network:
+    driver: bridge

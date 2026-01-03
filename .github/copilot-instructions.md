@@ -15,7 +15,11 @@ src/                    # Source code
     cpp_rules.instructions.md      # C++ style, naming, mandatory rules
     coding_logic.instructions.md   # Language-agnostic design principles
     performances.instructions.md   # Performance optimization guidelines
+    qt_rules.instructions.md       # Qt-specific best practices
+  outputs/
+    code_reviews/       # Generated code review reports
   prompts/              # Reusable prompt templates
+  copilot-instructions.md  # This file
 ```
 
 ## Build & Development
@@ -25,23 +29,6 @@ src/                    # Source code
 | **Language** | C++20 |
 | **Build system** | CMake 3.16+ |
 | **UI Framework** | Qt 5 |
-| **Testing** | Google Test |
-
-### Common Commands
-```bash
-# Configure
-cmake -B build -DCMAKE_BUILD_TYPE=Debug
-
-# Build
-cmake --build build -j$(nproc)
-
-# Run tests
-ctest --test-dir build --output-on-failure
-```
-
-## Integration Points
-
-- **Atlassian MCP**: Configured in `.vscode/mcp.json` for Jira/Confluence integration
 
 ---
 *For detailed rules with examples, see files in `.github/instructions/`*
